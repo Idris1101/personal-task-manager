@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyNews - Portal Berita Terkini</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <h1 class="logo">Daily<span>News</span></h1>
+            <p class="tagline">Informasi Cepat, Akurat, dan Terpercaya</p>
+        </div>
+    </header>
+
+    <!-- Navigasi -->
+    <nav class="navbar">
+        <div class="container nav-links">
+            <button class="nav-btn active" data-kategori="Semua">Semua</button>
+            <button class="nav-btn" data-kategori="Teknologi">Teknologi</button>
+            <button class="nav-btn" data-kategori="Olahraga">Olahraga</button>
+            <button class="nav-btn" data-kategori="Ekonomi">Ekonomi</button>
+            <button class="nav-btn" data-kategori="Hiburan">Hiburan</button>
+        </div>
+    </nav>
+
+    <!-- Konten Utama -->
+    <main class="container main-content">
+        
+        <!-- Berita Utama -->
+        <section class="hero-news" data-kategori="{{ berita_utama.kategori }}">
+            <img src="{{ berita_utama.gambar }}" alt="{{ berita_utama.judul }}" class="hero-img">
+            <div class="hero-body">
+                <span class="badge">{{ berita_utama.kategori }}</span>
+                <h2>{{ berita_utama.judul }}</h2>
+                <p class="meta">Oleh {{ berita_utama.penulis }} • {{ berita_utama.tanggal }}</p>
+                <p class="summary">{{ berita_utama.ringkasan }}</p>
+                <button class="btn-baca" 
+                        data-judul="{{ berita_utama.judul }}"
+                        data-kategori="{{ berita_utama.kategori }}"
+                        data-meta="Oleh {{ berita_utama.penulis }} • {{ berita_utama.tanggal }}"
+                        data-gambar="{{ berita_utama.gambar }}"
+                        data-isi="{{ berita_utama.isi }}">
+                    Baca Selengkapnya
+                </button>
+            </div>
+        </section>
+
+        <!-- Daftar Berita -->
+        <h3 class="section-title">Berita Terbaru</h3>
+        <section class="news-grid" id="newsGrid">
+            {% for berita in daftar_berita %}
+            <article class="news-card" data-kategori="{{ berita.kategori }}">
+                <img src="{{ berita.gambar }}" alt="{{ berita.judul }}" class="card-img">
+                <div class="card-body">
+                    <span class="badge">{{ berita.kategori }}</span>
+                    <h4>{{ berita.judul }}</h4>
+                    <p class="meta">{{ berita.tanggal }}</p>
+                    <p class="summary">{{ berita.ringkasan }}</p>
+                    <button class="btn-baca"
+                            data-judul="{{ berita.judul }}"
+                            data-kategori="{{ berita.kategori }}"
+                            data-meta="Oleh {{ berita.penulis }} • {{ berita.tanggal }}"
+                            data-gambar="{{ berita.gambar }}"
+                            data-isi="{{ berita.isi }}">
+                        Baca Selengkapnya
+                    </button>
+                </div>
+            </article>
+            {% endfor %}
+        </section>
+
+    </main>
+
+    <!-- Modal untuk Membaca Isi Berita Lengkap -->
+    <div id="newsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <span class="badge" id="modalKategori"></span>
+            <h2 id="modalJudul"></h2>
+            <p class="meta" id="modalMeta"></p>
+            <img id="modalGambar" src="" alt="Gambar Berita" class="modal-img">
+            <p id="modalIsi" class="modal-text"></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 DailyNews. Seluruh berita bersifat fiktif untuk tujuan pembelajaran.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
