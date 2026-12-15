@@ -6,8 +6,22 @@ const taskList = document.getElementById("taskList");
 // Nama kunci (key) yang digunakan untuk menyimpan data di LocalStorage
 const STORAGE_KEY = "my_task_manager_tasks";
 
-// Array di memori untuk menampung objek tugas: { text: string, completed: boolean }
+// Array di memori untuk menampung objek tugas: { text: string, completed: boolean, createdAt: string }
 let tasks = [];
+
+// Fungsi untuk memformat tanggal dan waktu saat tugas dibuat
+function formatCreatedAt(dateObj = new Date()) {
+    const tanggal = dateObj.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+    const waktu = dateObj.toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+    return `Dibuat: ${tanggal}, ${waktu}`;
+}
 
 // Fungsi untuk menyimpan array `tasks` ke LocalStorage dalam bentuk string JSON
 function saveTasksToStorage() {
@@ -23,7 +37,13 @@ function loadTasksFromStorage() {
         try {
             const parsedTasks = JSON.parse(savedData);
             if (Array.isArray(parsedTasks)) {
-                tasks = parsedTasks;
+                tasks = parsedTasks.map(function (item) {
+                    return {
+                        text: item.text,
+                        completed: Boolean(item.completed),
+                        createdAt: item.createdAt || "Dibuat: -"
+                    };
+                });
             }
         } catch (error) {
             // Jika data di LocalStorage rusak, reset ke array kosong
@@ -57,10 +77,19 @@ function renderTaskItem(taskObj) {
     checkbox.className = "task-checkbox";
     checkbox.checked = Boolean(taskObj.completed);
 
+    // Membuat pembungkus teks tugas dan tanggal/waktu pembuatan
+    const taskTextGroup = document.createElement("div");
+    taskTextGroup.className = "task-text-group";
+
     // Membuat elemen <span> untuk teks tugas agar aman menggunakan textContent
     const taskSpan = document.createElement("span");
     taskSpan.className = "task-text";
     taskSpan.textContent = taskObj.text;
+
+    // Membuat elemen <small> untuk menampilkan tanggal dan waktu di bawah teks tugas
+    const timeMeta = document.createElement("small");
+    timeMeta.className = "task-timestamp";
+    timeMeta.textContent = taskObj.createdAt;
 
     // Mengubah status selesai saat checkbox dicentang atau batal dicentang
     checkbox.addEventListener("change", function () {
@@ -86,9 +115,13 @@ function renderTaskItem(taskObj) {
         taskList.removeChild(listItem);
     });
 
-    // Menyusun checkbox dan teks ke dalam taskContent, lalu ke listItem
+    // Menyusun teks tugas dan timestamp ke dalam taskTextGroup
+    taskTextGroup.appendChild(taskSpan);
+    taskTextGroup.appendChild(timeMeta);
+
+    // Menyusun checkbox dan kelompok teks ke dalam taskContent, lalu ke listItem
     taskContent.appendChild(checkbox);
-    taskContent.appendChild(taskSpan);
+    taskContent.appendChild(taskTextGroup);
     listItem.appendChild(taskContent);
     listItem.appendChild(deleteBtn);
 
@@ -108,10 +141,11 @@ function addTask() {
         return;
     }
 
-    // Membuat objek tugas baru dengan status awal belum selesai (completed: false)
+    // Membuat objek tugas baru beserta tanggal dan waktu pembuatan
     const newTask = {
         text: taskText,
-        completed: false
+        completed: false,
+        createdAt: formatCreatedAt()
     };
 
     // Tambahkan tugas baru ke array `tasks` dan simpan ke LocalStorage
