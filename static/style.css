@@ -21,7 +21,7 @@ body {
 .container {
     background-color: #ffffff;
     width: 100%;
-    max-width: 700px;
+    max-width: 480px;
     padding: 28px 24px;
     border-radius: 12px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
@@ -98,9 +98,52 @@ header h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     font-size: 0.95rem;
     color: #334155;
     word-break: break-word;
+}
+
+/* Wadah checkbox dan teks tugas di sisi kiri */
+.task-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+/* Checkbox penanda selesai */
+.task-checkbox {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+    accent-color: #2563eb;
+    flex-shrink: 0;
+}
+
+/* Tampilan teks tugas ketika statusnya selesai */
+.completed .task-text {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+/* Tombol Hapus pada setiap item tugas */
+.delete-btn {
+    background-color: transparent;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.delete-btn:hover {
+    background-color: #dc2626;
+    color: #ffffff;
 }
 
 /* Desain responsif untuk layar HP Android (lebar di bawah 480px) */
