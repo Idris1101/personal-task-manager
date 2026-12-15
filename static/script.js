@@ -6,10 +6,10 @@ const taskList = document.getElementById("taskList");
 // Nama kunci (key) yang digunakan untuk menyimpan data di LocalStorage
 const STORAGE_KEY = "my_task_manager_tasks";
 
-// Array di memori untuk menampung daftar tugas (string)
+// Array di memori untuk menampung objek tugas: { text: string, completed: boolean }
 let tasks = [];
 
-// Fungsi untuk menyimpan array `tasks` ke LocalStorage dalam bentuk teks JSON
+// Fungsi untuk menyimpan array `tasks` ke LocalStorage dalam bentuk string JSON
 function saveTasksToStorage() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
 }
@@ -32,19 +32,42 @@ function loadTasksFromStorage() {
     }
 
     // Tampilkan semua tugas yang berhasil dimuat ke dalam daftar HTML
-    tasks.forEach(function (taskText) {
-        renderTaskItem(taskText);
+    tasks.forEach(function (taskObj) {
+        renderTaskItem(taskObj);
     });
 }
 
 // Fungsi khusus untuk membuat elemen <li> dan menampilkannya ke #taskList
-function renderTaskItem(taskText) {
+function renderTaskItem(taskObj) {
     // Membuat elemen <li> baru untuk item tugas
     const listItem = document.createElement("li");
 
-    // Membuat elemen <span> untuk teks tugas agar aman (tidak memakai innerHTML)
+    // Jika tugas sudah selesai, tambahkan class "completed" pada <li>
+    if (taskObj.completed) {
+        listItem.classList.add("completed");
+    }
+
+    // Membuat wadah untuk checkbox dan teks tugas
+    const taskContent = document.createElement("div");
+    taskContent.className = "task-content";
+
+    // Membuat checkbox untuk menandai tugas selesai
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "task-checkbox";
+    checkbox.checked = Boolean(taskObj.completed);
+
+    // Membuat elemen <span> untuk teks tugas agar aman menggunakan textContent
     const taskSpan = document.createElement("span");
-    taskSpan.textContent = taskText;
+    taskSpan.className = "task-text";
+    taskSpan.textContent = taskObj.text;
+
+    // Mengubah status selesai saat checkbox dicentang atau batal dicentang
+    checkbox.addEventListener("change", function () {
+        taskObj.completed = checkbox.checked;
+        listItem.classList.toggle("completed", checkbox.checked);
+        saveTasksToStorage();
+    });
 
     // Membuat tombol Hapus untuk setiap tugas
     const deleteBtn = document.createElement("button");
@@ -54,19 +77,19 @@ function renderTaskItem(taskText) {
 
     // Menghapus tugas dari tampilan HTML dan dari array `tasks` + LocalStorage
     deleteBtn.addEventListener("click", function () {
-        // Cari posisi teks tugas ini di dalam array `tasks`
-        const taskIndex = tasks.indexOf(taskText);
+        const taskIndex = tasks.indexOf(taskObj);
         if (taskIndex !== -1) {
             tasks.splice(taskIndex, 1);
             saveTasksToStorage();
         }
 
-        // Hapus elemen <li> dari tampilan halaman
         taskList.removeChild(listItem);
     });
 
-    // Menggabungkan teks tugas dan tombol Hapus ke dalam <li>
-    listItem.appendChild(taskSpan);
+    // Menyusun checkbox dan teks ke dalam taskContent, lalu ke listItem
+    taskContent.appendChild(checkbox);
+    taskContent.appendChild(taskSpan);
+    listItem.appendChild(taskContent);
     listItem.appendChild(deleteBtn);
 
     // Menambahkan <li> ke dalam <ul> (#taskList)
@@ -85,12 +108,18 @@ function addTask() {
         return;
     }
 
+    // Membuat objek tugas baru dengan status awal belum selesai (completed: false)
+    const newTask = {
+        text: taskText,
+        completed: false
+    };
+
     // Tambahkan tugas baru ke array `tasks` dan simpan ke LocalStorage
-    tasks.push(taskText);
+    tasks.push(newTask);
     saveTasksToStorage();
 
     // Tampilkan item tugas baru ke halaman
-    renderTaskItem(taskText);
+    renderTaskItem(newTask);
 
     // Mengosongkan kembali kolom input dan mengembalikan fokus kursor
     taskInput.value = "";
