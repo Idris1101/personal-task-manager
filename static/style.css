@@ -104,10 +104,10 @@ header h1 {
     word-break: break-word;
 }
 
-/* Wadah checkbox dan teks tugas di sisi kiri */
+/* Wadah checkbox dan kelompok teks tugas di sisi kiri */
 .task-content {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
     flex: 1;
 }
@@ -116,15 +116,42 @@ header h1 {
 .task-checkbox {
     width: 17px;
     height: 17px;
+    margin-top: 2px;
     cursor: pointer;
     accent-color: #2563eb;
     flex-shrink: 0;
+}
+
+/* Kelompokkan teks tugas dan tanggal agar tersusun ke bawah (vertikal) */
+.task-text-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+/* Styling teks utama tugas */
+.task-text {
+    font-size: 0.95rem;
+    color: #334155;
+    line-height: 1.35;
+}
+
+/* Styling tanggal & waktu di bawah teks tugas */
+.task-timestamp {
+    font-size: 0.78rem;
+    color: #64748b;
+    line-height: 1.25;
 }
 
 /* Tampilan teks tugas ketika statusnya selesai */
 .completed .task-text {
     text-decoration: line-through;
     color: #94a3b8;
+}
+
+/* Tampilan tanggal ketika tugas selesai */
+.completed .task-timestamp {
+    color: #cbd5e1;
 }
 
 /* Tombol Hapus pada setiap item tugas */
