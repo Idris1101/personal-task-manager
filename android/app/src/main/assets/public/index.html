@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Task Manager</title>
+    <!-- Menghubungkan file CSS lokal sementara -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <h1>My Tasks</h1>
+        </header>
+
+        <!-- Bagian input untuk menambah tugas baru -->
+        <section class="task-input-section">
+            <input 
+                type="text" 
+                id="taskInput" 
+                placeholder="Tulis tugas baru di sini..." 
+                aria-label="Input tugas baru"
+            >
+            <button type="button" id="addTaskBtn">Tambah Tugas</button>
+        </section>
+
+        <!-- Area kosong untuk menampilkan daftar tugas melalui JavaScript -->
+        <section class="task-list-section">
+            <ul id="taskList"></ul>
+        </section>
+    </main>
+
+    <!-- Menghubungkan file JavaScript eksternal -->
+    <script src="script.js"></script>
+</body>
+</html>

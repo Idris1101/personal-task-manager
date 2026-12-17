@@ -1,0 +1,199 @@
+/* Reset dasar untuk memastikan ukuran elemen konsisten di semua browser */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Pengaturan body: background abu-abu sangat muda dan memposisikan card di tengah */
+body {
+    background-color: #f4f6f9;
+    color: #333333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px;
+}
+
+/* Area utama aplikasi berbentuk card putih */
+.container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    padding: 28px 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Judul "My Tasks" berwarna gelap */
+header h1 {
+    color: #1e293b;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Susunan rapi untuk kolom input dan tombol menggunakan Flexbox */
+.task-input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+/* Styling kolom input teks */
+#taskInput {
+    flex: 1;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+/* Efek fokus saat pengguna mengetik di input */
+#taskInput:focus {
+    border-color: #2563eb;
+}
+
+/* Styling tombol "Tambah Tugas" berwarna biru */
+#addTaskBtn {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+/* Efek hover dan klik pada tombol */
+#addTaskBtn:hover {
+    background-color: #1d4ed8;
+}
+
+#addTaskBtn:active {
+    transform: scale(0.98);
+}
+
+/* Styling daftar tugas (ul dan li yang akan diisi lewat JavaScript) */
+#taskList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#taskList li {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: #334155;
+    word-break: break-word;
+}
+
+/* Wadah checkbox dan kelompok teks tugas di sisi kiri */
+.task-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+}
+
+/* Checkbox penanda selesai */
+.task-checkbox {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    cursor: pointer;
+    accent-color: #2563eb;
+    flex-shrink: 0;
+}
+
+/* Kelompokkan teks tugas dan tanggal agar tersusun ke bawah (vertikal) */
+.task-text-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+/* Styling teks utama tugas */
+.task-text {
+    font-size: 0.95rem;
+    color: #334155;
+    line-height: 1.35;
+}
+
+/* Styling tanggal & waktu di bawah teks tugas */
+.task-timestamp {
+    font-size: 0.78rem;
+    color: #64748b;
+    line-height: 1.25;
+}
+
+/* Tampilan teks tugas ketika statusnya selesai */
+.completed .task-text {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+/* Tampilan tanggal ketika tugas selesai */
+.completed .task-timestamp {
+    color: #cbd5e1;
+}
+
+/* Tombol Hapus pada setiap item tugas */
+.delete-btn {
+    background-color: transparent;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.delete-btn:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+/* Desain responsif untuk layar HP Android (lebar di bawah 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .container {
+        padding: 20px 16px;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    /* Input dan tombol ditumpuk ke bawah agar lebih lega di layar HP */
+    .task-input-section {
+        flex-direction: column;
+    }
+
+    #addTaskBtn {
+        width: 100%;
+        padding: 12px;
+    }
+}
